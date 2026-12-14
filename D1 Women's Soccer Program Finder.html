@@ -19,7 +19,7 @@ header svg.lines{position:absolute;right:-60px;top:-40px;width:520px;opacity:.22
 header .wrap{position:relative;padding-block:28px 22px}
 header h1{font-size:clamp(34px,5vw,52px)}
 header p{margin:6px 0 0;color:#d9eee2;max-width:62ch}
-.ctl{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.ctl{display:grid;gap:14px;margin-top:22px;grid-template-columns:1fr}.ctl .full{grid-column:1/-1}@media(min-width:640px){.ctl{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 .ctl label,.ctl .lb{display:block;font-size:14px;color:#cfe8d9;margin-bottom:6px;font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #ffffff66;background:transparent;color:#fff;cursor:pointer;font-weight:600}
@@ -90,10 +90,10 @@ dialog.help::backdrop{background:#0008}
 </ul>
 <p class="tip"><span class="qi" aria-hidden="true">?</span> Tap the question mark in the top-right corner of any card to learn what each part of the card means.</p></div>
 <div class="ctl">
- <div><span class="lb">Your position</span><div class="seg" id="pos"></div></div>
- <div><span class="lb">Conference</span><div class="seg" id="conf"></div></div>
- <div><span class="lb">Roster size</span><div class="rng"><input id="rmin" type="number" inputmode="numeric" min="15" max="40" value="15" aria-label="Minimum roster size"><span>to</span><input id="rmax" type="number" inputmode="numeric" min="15" max="40" value="40" aria-label="Maximum roster size"></div></div>
+ <div class="full"><span class="lb">Your position</span><div class="seg" id="pos"></div></div>
+ <div class="full"><span class="lb">Conference</span><div class="seg" id="conf"></div></div>
  <div><label for="sort">Sort by</label><select id="sort"><option value="opp">Fewest returning at my position</option><option value="ncaa">NCAA success, last 5 seasons</option><option value="acc">Most selective</option><option value="accl">Least selective</option><option value="size">Smallest roster</option><option value="name">Name</option></select></div>
+ <div><span class="lb">Roster size</span><div class="rng"><input id="rmin" type="number" inputmode="numeric" min="15" max="40" value="15" aria-label="Minimum roster size"><span>to</span><input id="rmax" type="number" inputmode="numeric" min="15" max="40" value="40" aria-label="Maximum roster size"></div></div>
 </div>
 <div class="cnt" id="cnt"></div>
 </div></header>
