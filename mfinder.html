@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>D1 Men's Soccer Program Finder</title>
-<meta name="claude:search" content="A recruiting tool for NCAA Division I men's soccer programs. Filter 213 programs from 23 conferences by position, roster size and conference, and compare five years of NCAA tournament results, current roster by class and position, and an academic snapshot. Pitch-green header with program cards below, like a scouting board.">
+<meta name="claude:search" content="A recruiting tool for NCAA Division I men's soccer programs. Filter 213 programs from 23 conferences by position and conference, or search by school name, and compare five years of NCAA tournament results, current roster by class and position, and an academic snapshot. Pitch-green header with program cards below, like a scouting board.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1410);--ink:light-dark(#111a15,#e8efe9);--mut:light-dark(#56635b,#9fb0a5);--line:light-dark(#dfe7e1,#24332a);--card:light-dark(#fff,#121d17);--pitch:#0b5a34;--pitch2:#0e6a3d;--kit:#f6d313;--soft:light-dark(#eef4ef,#18261e)}
@@ -32,7 +32,6 @@ header ul.how{margin:10px 0 0;padding-left:20px;color:#d9eee2;max-width:62ch}hea
 .seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #ffffff66;background:transparent;color:#fff;cursor:pointer;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--kit);border-color:var(--kit);color:#14200f}
 .ctl select,.ctl input{width:100%;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#111}
-.rng{display:flex;gap:8px;align-items:center}.rng input{width:auto;flex:1}
 .cnt{margin-top:16px;font-size:15px;color:#d9eee2}
 </style>
 <nav class="sw" aria-label="D1 men's soccer tools"><div class="wrap"><a href="mfinder.html" aria-current="page">Program Finder<span>positions &amp; rosters</span></a><a href="mtracker.html">Transfer Tracker<span>portal moves</span></a></div></nav>
@@ -44,7 +43,7 @@ header ul.how{margin:10px 0 0;padding-left:20px;color:#d9eee2;max-width:62ch}hea
 <ul class="how">
 <li><b>Pick your position</b> to highlight it on every card. The default sort then lists programs with the fewest returning players at that position first.</li>
 <li><b>Choose conferences.</b> Tap one to show only that conference, tap more to add them, or tap All to reset.</li>
-<li><b>Set a roster size range</b> if you want smaller or larger squads.</li>
+<li><b>Search for a school</b> by name to go straight to its card. A search looks across every conference.</li>
 <li><b>Change the sort</b> to NCAA tournament success, how selective the school is, roster size or name.</li>
 <li><b>Open "players by class"</b> on a card to see its roster, notes and a link to the official roster page.</li>
 </ul>
@@ -52,7 +51,7 @@ header ul.how{margin:10px 0 0;padding-left:20px;color:#d9eee2;max-width:62ch}hea
 <div class="ctl">
  <div><span class="lb">Your position</span><div class="seg" id="pos"></div></div>
  <div><span class="lb">Conference (tap one to focus, tap more to add)</span><div class="seg" id="conf"></div></div>
- <div><span class="lb">Roster size</span><div class="rng"><input id="rmin" type="number" inputmode="numeric" min="15" max="60" value="20" aria-label="Minimum roster size"><span>to</span><input id="rmax" type="number" inputmode="numeric" min="15" max="60" value="60" aria-label="Maximum roster size"></div></div>
+ <div><label for="q">Find a school</label><input id="q" type="search" placeholder="e.g. Georgetown" autocomplete="off" spellcheck="false"></div>
  <div><label for="sort">Sort by</label><select id="sort"><option value="opp">Fewest returning at my position</option><option value="ncaa">NCAA success, last 5 seasons</option><option value="acc">Most selective</option><option value="accl">Least selective</option><option value="size">Smallest roster</option><option value="name">Name</option></select></div>
 </div>
 <div class="cnt" id="cnt"></div>
@@ -141,18 +140,19 @@ const PN={GK:'GK',D:'Def',M:'Mid',F:'Fwd'};
 const PTS={CH:6,F:5,'F*':5,SF:4,QF:3,R3:2,R2:1,R1:1,'-':0};
 const CLS={CH:'ch',F:'f','F*':'f',SF:'sf',QF:'qf',R3:'r3',R2:'r1',R1:'r1','-':''};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={pos:'any',conf:new Set(CONFS),min:20,max:60,sort:'opp'};
-try{const s=JSON.parse(localStorage.getItem('d1finder2')||'null');if(s){st.pos=s.pos||st.pos;st.conf=new Set(s.conf||CONFS);st.min=s.min??20;st.max=s.max??60;st.sort=s.sort||'opp'}}catch(e){}
-const save=()=>{try{localStorage.setItem('d1finder2',JSON.stringify({...st,conf:[...st.conf]}))}catch(e){}};
+let st={pos:'any',conf:new Set(CONFS),sort:'opp'},q='';
+try{const s=JSON.parse(localStorage.getItem('d1finder2')||'null');if(s){st.pos=s.pos||st.pos;st.conf=new Set(s.conf||CONFS);st.sort=s.sort||'opp'}}catch(e){}
+const save=()=>{try{localStorage.setItem('d1finder2',JSON.stringify({pos:st.pos,conf:[...st.conf],sort:st.sort}))}catch(e){}};
 for(const p of D){p.n=p.players.length;p.score=p.ncaa.reduce((a,r)=>a+PTS[r],0);p.apps=p.ncaa.filter(r=>r!=='-').length;
  p.pc={};p.lv={};for(const k of ['GK','D','M','F']){p.pc[k]=p.players.filter(x=>x[0]===k).length;p.lv[k]=p.players.filter(x=>x[0]===k&&(x[1]==='Sr'||x[1]==='Gr')).length}
  p.cc=CL.map(c=>p.players.filter(x=>x[1]===c).length)}
 const $=id=>document.getElementById(id);
+const norm=x=>String(x).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]+/g,' ').trim();
 const segPos=$('pos'),segConf=$('conf'),grid=$('grid');
 function controls(){
  segPos.innerHTML=POS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${st.pos===k}">${l}</button>`).join('');
  segConf.innerHTML=`<button type="button" data-c="*" aria-pressed="${st.conf.size===CONFS.length}">All</button>`+CONFS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${st.conf.size<CONFS.length&&st.conf.has(c)}">${c}</button>`).join('');
- $('rmin').value=st.min;$('rmax').value=st.max;$('sort').value=st.sort;}
+ $('sort').value=st.sort;}
 function card(p){
  const pos=st.pos;
  const yrs=p.ncaa.map((r,i)=>`<div class="yr ${CLS[r]}" title="${2022+i}: ${r==='-'?'did not make the NCAA tournament':r}">${r==='-'?'–':esc(r.replace('*',''))}<small>${2022+i}${r==='F*'?'*':''}</small></div>`).join('');
@@ -172,17 +172,16 @@ function card(p){
  <p class="note">Acceptance: ${esc(p.acceptNote)}. Enrollment: ${esc(p.ugradNote)}.${p.note?' '+esc(p.note):''} <a href="${esc(p.rosterUrl)}">Roster source</a></p></details>
  </article>`}
 function render(){
- let L=D.filter(p=>st.conf.has(p.conf)&&(p.n===0||(p.n>=st.min&&p.n<=st.max)));
+ const nq=norm(q);let L=nq?D.filter(p=>norm(p.name).includes(nq)):D.filter(p=>st.conf.has(p.conf));
  const pos=st.pos,ret=p=>!p.n?999:pos==='any'?p.n-CL.slice(3).reduce((a,c,i)=>a+p.cc[3+i],0):p.pc[pos]-p.lv[pos];
  const f={opp:(a,b)=>ret(a)-ret(b)||b.score-a.score,ncaa:(a,b)=>b.score-a.score||b.apps-a.apps,acc:(a,b)=>a.accept-b.accept,accl:(a,b)=>b.accept-a.accept,size:(a,b)=>(a.n||999)-(b.n||999),name:(a,b)=>a.name.localeCompare(b.name)}[st.sort];
  L.sort(f);
- grid.innerHTML=L.length?L.map(card).join(''):'<p class="empty">No programs match. Widen the roster size or add a conference.</p>';
- $('cnt').textContent=`Showing ${L.length} of ${D.length} programs`+(pos!=='any'&&st.sort==='opp'?` · thinnest at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
+ grid.innerHTML=L.length?L.map(card).join(''):(nq?`<p class="empty">No school name matches “${esc(q)}”. Try part of the name, such as “Mary” or “Carolina”.</p>`:'<p class="empty">No programs match. Add a conference.</p>');
+ $('cnt').textContent=`Showing ${L.length} of ${D.length} programs`+(nq?' matching your search, in every conference':'')+(pos!=='any'&&st.sort==='opp'?` · thinnest at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
  save();}
 segPos.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pos=b.dataset.k;controls();render()});
 segConf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(c==='*')st.conf=new Set(CONFS);else if(st.conf.size===CONFS.length)st.conf=new Set([c]);else{st.conf.has(c)?st.conf.delete(c):st.conf.add(c);if(!st.conf.size)st.conf=new Set(CONFS)}controls();render()});
-$('rmin').addEventListener('input',e=>{st.min=+e.target.value||0;render()});
-$('rmax').addEventListener('input',e=>{st.max=+e.target.value||99;render()});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 const help=$('help');let helpFrom=null;
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(!b)return;helpFrom=b;help.showModal()});
