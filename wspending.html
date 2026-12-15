@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D1 Women's Soccer Program Spending</title>
+<meta name="claude:search" content="A companion to the D1 Women's Soccer Program Finder and Transfer Portal Tracker showing what each NCAA Division I women's soccer program spends, from federal Equity in Athletics (EADA) data for every year from 2015-16 to 2024-25. Season selector, change since an earlier year, inflation-adjusted dollars, per-program trend charts. Sortable table of 120 programs in 16 conferences: total team expenses, players, spend per player, game-day costs, revenue, coaching staff, soccer-only scholarships, coach pay and recruiting from NCAA reports, public or private status and open-records limits, and a comparison with men's soccer spend per player at the same school. Pitch-green header like a scouting board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1410);--ink:light-dark(#111a15,#e8efe9);--mut:light-dark(#56635b,#9fb0a5);--line:light-dark(#dfe7e1,#24332a);--card:light-dark(#fff,#121d17);--pitch:#0b5a34;--pitch2:#0e6a3d;--kit:#f08a3c;--soft:light-dark(#eef4ef,#18261e);--bar:light-dark(#0e6a3d,#42ad72);--up:light-dark(#a24e10,#f3a46a);--dn:light-dark(#1d5fa8,#7fb2ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--kit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sw{background:#06331d} .sw .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px} .sw a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 14px;border-radius:10px;color:#d9eee2;text-decoration:none;font-weight:600;line-height:1.15;border:1.5px solid #ffffff33} .sw a span{font-size:13px;font-weight:400;opacity:.85} .sw a[aria-current=page]{background:var(--kit);border-color:var(--kit);color:#14200f} .sw a:not([aria-current]):hover{border-color:#fff;color:#fff}
+header{background:var(--pitch) repeating-linear-gradient(135deg,var(--pitch) 0 60px,var(--pitch2) 60px 120px);color:#fff;position:relative;overflow:hidden;border-bottom:5px solid var(--kit)}
+@media(max-width:900px){header svg.lines{display:none}}header svg.lines{position:absolute;right:-60px;top:-40px;width:520px;pointer-events:none}
+header .wrap{position:relative;padding-block:28px 22px}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:6px 0 0;color:#d9eee2;max-width:70ch}
+header a{color:#fff}
+.ctl{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ctl .lb,.ctl label{display:block;font-size:14px;color:#cfe8d9;margin-bottom:6px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #ffffff66;background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--kit);border-color:var(--kit);color:#14200f}
+.ctl .wide{grid-column:1/-1}
+.ctl input[type=search],.ctl select{width:100%;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#111}
+.note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#00000033;border-left:4px solid var(--kit);color:#fff;max-width:80ch}
+.kf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding-block:22px 6px}
+.kf div{border-top:3px solid var(--line);padding-top:8px}
+.kf div:first-child{border-color:var(--bar)}
+.kf .n{font-family:"Barlow Condensed",sans-serif;font-size:44px;line-height:1}
+.kf small{display:block;color:var(--mut);font-size:14px}
+.find{font-size:20px;font-weight:600;margin:14px 0 0;max-width:75ch}
+.sec{padding-block:18px}
+.sec h2{font-size:30px;margin-bottom:4px}
+.sec>p{color:var(--mut);margin:0 0 12px;max-width:75ch}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--card)}
+th{font-size:13px;color:var(--mut);font-weight:600;vertical-align:bottom;position:sticky;top:0;z-index:2}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:flex-end;gap:4px;min-height:44px;line-height:1.2;white-space:normal;text-align:inherit}
+th button:focus-visible{outline:3px solid var(--kit)}
+th[aria-sort] button{color:var(--ink)}
+th .ar{font-size:11px;opacity:.5}th[aria-sort] .ar{opacity:1;color:var(--kit)}
+th.ctx,td.ctx{background:var(--soft)}
+th.ncc button{color:var(--up)}td.ncc{font-weight:600}
+#t>tbody>tr>td:first-child,#t>thead>tr>th:first-child{position:sticky;left:0;z-index:1;text-align:left;border-right:1px solid var(--line)}
+#t>thead>tr>th:first-child{z-index:3}
+td:first-child b{display:block;font-weight:600}td:first-child span{font-size:13px;color:var(--mut)}
+td.l,th.l{text-align:left}
+#tb>tr[data-n]{cursor:pointer}
+#tb>tr[data-n]:hover td{background:var(--soft)}
+#tb>tr.na td{color:var(--mut)}
+.pp{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.pp i{display:block;height:10px;border-radius:5px;background:var(--bar);width:var(--w)}
+.pp .tr{width:70px;flex:none;display:flex;justify-content:flex-start;background:var(--line);border-radius:5px}
+.tg{font-size:12px;border:1px solid var(--mut);border-radius:10px;padding:1px 7px;color:var(--mut)}
+.tg.lim{border-color:var(--kit);color:var(--up)}
+.d2{font-size:11px;font-weight:600;color:var(--up);margin-left:6px}
+.ch{font-weight:600}.ch.u{color:var(--up)}.ch.d{color:var(--dn)}
+tr.dt>td{white-space:normal;text-align:left;background:var(--soft);font-size:15px;cursor:default}
+tr.dt>td>div{max-width:min(100%,92vw);position:sticky;left:0}
+.dl{display:grid;gap:6px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:4px 0}
+.dl p{margin:0}.dl b{font-weight:600}
+.tw{display:grid;gap:14px 24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:12px;align-items:start}
+@media(max-width:900px){.tw{grid-template-columns:1fr}}
+.tw h3{font-size:20px;margin-bottom:4px}
+.yt{font-size:14px;width:auto}.yt th,.yt td{background:transparent;padding:4px 8px;position:static}.yt th{font-size:12px}.yt tr.cur td{font-weight:600;color:var(--ink)}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{stroke:var(--line)}.chart text{fill:var(--mut);font-size:12px;font-family:Barlow,sans-serif}
+.chart .ln{fill:none;stroke:var(--bar);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln2{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 4}
+.chart .pt{fill:var(--bar);stroke:var(--soft);stroke-width:2}
+.chart .pt.on{fill:var(--kit)}
+.chart .lab{fill:var(--ink);font-weight:600}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart .xh{stroke:var(--mut);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.35;box-shadow:0 4px 14px #0003;white-space:nowrap;z-index:5}
+.tip b{font-weight:600}
+.trend{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.trend .chart{max-width:900px}
+.tgl{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:#fff;font-weight:600}
+.tgl input{width:22px;height:22px;accent-color:var(--kit);flex:none}
+footer{background:var(--soft);margin-top:28px}
+footer .wrap{padding-block:28px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer h3{font-size:24px;margin-bottom:8px}footer p,footer li{font-size:15px;margin:0 0 8px}footer ul{padding-left:18px;margin:0}
+footer a{color:inherit}
+@media(max-width:600px){#t td:first-child span{display:none}#t td:first-child{max-width:9em;white-space:normal}}
+</style></head><body>
+<nav class="sw" aria-label="D1 women's soccer tools"><div class="wrap"><a href="wfinder.html">Program Finder<span>positions &amp; rosters</span></a><a href="wtracker.html">Transfer Tracker<span>portal moves</span></a><a href="#" aria-current="page">Program Spending<span>EADA budgets</span></a><a href="mspending.html">Men's Spending<span>same page, men's soccer</span></a></div></nav>
+<header>
+<svg class="lines" viewBox="0 0 520 400" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><g opacity=".22"><rect x="40" y="40" width="440" height="320"/><circle cx="260" cy="200" r="70"/><line x1="260" y1="40" x2="260" y2="360"/><rect x="40" y="120" width="70" height="160"/><rect x="410" y="120" width="70" height="160"/></g><g stroke-width="16" stroke-linecap="round" opacity=".8"><line x1="300" y1="190" x2="300" y2="150" stroke="#fff" opacity=".35"/><line x1="340" y1="190" x2="340" y2="120" stroke="#fff" opacity=".35"/><line x1="380" y1="190" x2="380" y2="135" stroke="#fff" opacity=".35"/><line x1="420" y1="190" x2="420" y2="80" stroke="#f08a3c"/><line x1="460" y1="190" x2="460" y2="105" stroke="#fff" opacity=".35"/></g></svg>
+<div class="wrap">
+<h1>D1 Women's Soccer Program Spending</h1>
+<p>What each women's soccer program spends, as schools report it to the U.S. Department of Education under the Equity in Athletics Disclosure Act (EADA). Every year from 2015–16 to 2024–25 (the fall 2015 to fall 2024 seasons) is here, so you can follow a program over time. The page covers the same 120 programs in 16 conferences as the women's <a href="wfinder.html">Program Finder</a> and <a href="wtracker.html">Transfer Tracker</a>, with the same names. The <a href="mspending.html">men's spending page</a> covers men's soccer the same way.</p>
+<div class="ctl">
+ <div><label for="yr">Season</label><select id="yr"></select></div>
+ <div><label for="bs">Show change since</label><select id="bs"></select></div>
+ <div><span class="lb">Dollars</span><label class="tgl"><input type="checkbox" id="real"> <span id="realtx">Adjust for inflation</span></label></div>
+ <div class="wide"><span class="lb">Conference (tap one to focus, tap more to add)</span><div class="seg" id="conf"></div></div>
+ <div><span class="lb">School type</span><div class="seg" id="typ"></div></div>
+ <div><label for="q">Find a program</label><input id="q" type="search" placeholder="e.g. Florida State" autocomplete="off"></div>
+ <div><span class="lb">Extra columns</span><label class="tgl"><input type="checkbox" id="ctx"> Show women's-program totals (recruiting, aid, coach pay)</label></div>
+</div>
+<p class="note" id="ynote" hidden></p>
+</div></header>
+
+<section class="wrap"><p class="find" id="find"></p><div class="kf" id="kf"></div></section>
+
+<section class="wrap sec">
+<h2>Median spend per player, year by year</h2>
+<p id="trp">For the programs in your current selection. Point at a year to see its figure.</p>
+<div class="trend"><div class="chart" id="trend"></div></div>
+</section>
+
+<section class="wrap sec">
+<h2>Program by program</h2>
+<p>Tap a column heading to sort, and tap it again to reverse. Tap a row to see the program's spending in every year, plus how much of its records are open to the public. The three orange-headed columns are women's soccer alone, from the school's own NCAA financial report. So far they are filled in for 2024–25 only, for schools that post that report: choose “Has soccer-only detail” to see them. “Vs. men's per player” compares the program's spend per player with the same school's men's soccer team in the same season, where the school has one on the men's page. Shaded columns cover all of a school's women's teams together, because EADA doesn't break those figures out by sport.</p>
+<div class="scroll"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<footer><div class="wrap">
+<div><h3>What the numbers are</h3><ul>
+<li><b>Total spend</b> is EADA's total expenses for the women's soccer team. It is everything the school assigns to the team: scholarships, coaches' pay and benefits, recruiting, travel, equipment and game-day costs. Schools decide for themselves how to split shared costs among teams, so treat small gaps as noise.</li>
+<li><b>Per player</b> is total spend divided by the players the school reported. Some programs count large rosters with reserve or developmental players, which pulls their per-player figure down.</li>
+<li><b>Roster swings</b>: because per-player spend divides by the roster, a program that adds or cuts many players can move a lot per player even when its budget barely changes. Where the roster changed by a quarter or more, the change column and the year-by-year table carry a small “roster” tag. Women's rosters run larger than men's at many schools, which also pulls women's per-player figures down.</li>
+<li><b>Change</b> compares per-player spending in the season shown with the season you pick under “Show change since”. With inflation adjustment on, the change is in real terms.</li>
+<li><b>Game-day</b> covers lodging, meals, travel, officials and uniforms for games only.</li>
+<li><b>Revenue</b> often equals spending exactly. Schools count their own subsidy as team revenue, so revenue here doesn't mean the team turned a profit.</li>
+<li><b>Coaches</b> is the soccer team's head coach and assistant coaches. EADA gives the count but not their pay.</li>
+<li><b>Vs. men's per player</b> divides this team's spend per player by the men's soccer team's at the same school in the same season, from the men's spending page. It is the same with or without inflation adjustment. Schools without men's soccer on that page show a dash.</li></ul></div>
+<div><h3>Comparing years</h3><ul>
+<li>Each EADA year runs July to June. “2024–25” is the fall 2024 season.</li>
+<li><b>Inflation</b>: with “Adjust for inflation” on, every dollar figure is restated in the latest year's dollars using the Consumer Price Index for All Urban Consumers (CPI-U), averaged over the same July–June year.</li>
+<li><b>2020–21</b> was the COVID-19 year. Most fall 2020 seasons were moved to spring 2021. Brown, Princeton, Penn and UC San Diego have no women's soccer figures that year, and Penn State and Harvard aren't in that year's file at all, so 6 programs have no figures. Many others spent far less than usual.</li>
+<li>Penn State is also missing from the 2021–22 file. Kansas State has no 2015–16 figures because its women's soccer team began play in fall 2016.</li>
+<li>Programs that moved up from Division II carry a small “D2” tag in the years EADA still listed them there. Their figures from those years are D2 budgets.</li>
+<li>Conference is each program's current conference, not the one it played in that year.</li></ul></div>
+<div><h3>What isn't broken out by sport</h3><ul>
+<li>EADA reports recruiting, athletic scholarships and average coach pay only as totals for all women's teams together. Turn on “Show women's-program totals” to see them. Basketball, volleyball and other women's sports share each total with soccer.</li>
+<li>Soccer's own share of these costs is in each school's NCAA financial report. The NCAA doesn't publish those reports. Public schools usually have to release them on a records request, and private schools don't.</li>
+<li>Ivy League schools give no athletic scholarships, so their aid is $0.</li>
+<li><b>Scholarship limits</b>: through 2024–25, NCAA Division I allowed women's soccer 14 scholarship equivalents and men's soccer 9.9. Keep that gap in mind when comparing the two pages. From 2025–26, schools in the House settlement replaced those limits with a 28-player roster limit for both.</li>
+<li>Army, Navy and Air Force don't file EADA reports, and their athletics run through private associations, so no figures are shown.</li></ul></div>
+<div><h3>Soccer-only figures</h3><ul>
+<li>Scholarships, coach pay and recruiting for women's soccer alone come from each school's NCAA Membership Financial Report for 2024–25 (fiscal 2025). Coach pay is salary, benefits and bonuses paid by the university, plus any pay from a third party such as a booster group. None of these schools reports third-party pay for its women's soccer coaches.</li>
+<li>Several reports show more than 14 scholarship equivalents for women's soccer in 2024–25. The report counts all athletic aid the team received that year and doesn't show how much of it counted toward the limit.</li>
+<li>The NCAA doesn't publish these reports. Some schools post them, and news outlets post others they got by records request. Each program's detail links to the copy used.</li>
+<li>The NCAA report's soccer total can differ a little from EADA's, because the two use slightly different rules. For 10 of the 16 schools so far the gap is under 3%. The NCAA report's total is higher at West Virginia (about 62%), Tennessee (22%), New Mexico (13%) and Utah (8%), and about 8% lower at Washington.</li>
+<li>Earlier years and more schools will be added from posted reports and records requests.</li></ul></div>
+<div><h3>Records access</h3><ul>
+<li><b>Public</b>: state open-records laws generally reach the school's NCAA financial report, which shows spending by sport.</li>
+<li><b>Limited</b>: Penn State, Pitt and Temple are largely exempt from Pennsylvania's Right-to-Know Law. Under Delaware's FOIA, the University of Delaware has to release only records tied to state money.</li>
+<li><b>Private</b>: not covered by open-records laws. The EADA filing is all these schools must make public.</li></ul></div>
+<div><h3>Where the data comes from</h3><ul>
+<li>U.S. Department of Education, Equity in Athletics Data Analysis: data files for 2015–16 to 2024–25 (sport-level and school-level), downloaded from ope.ed.gov/athletics.</li>
+<li>Schools' NCAA Membership Financial Reports for fiscal 2025, as posted by the schools or by news outlets.</li>
+<li>The men's spending page's EADA files, for the men's soccer comparison.</li>
+<li>NCAA Division I scholarship limits through 2024–25 and the House settlement roster limits from 2025–26, as reported in press coverage.</li>
+<li>U.S. Bureau of Labor Statistics, CPI-U, as averaged by fiscal year by MIT Institutional Research.</li>
+<li>Schools' own posted EADA disclosure reports, used to spot-check the federal file.</li>
+<li>Knight-Newhouse College Athletics Database (Knight Commission and Syracuse University's Newhouse School), for how NCAA financial reports are collected from public schools.</li>
+<li>Pennsylvania's Right-to-Know Law and Delaware's Freedom of Information Act, with state attorney general opinions and press coverage, for records-access limits.</li></ul>
+<p>Data read Dec 14, 2026. 2025–26 will be added when the Department of Education publishes it.</p></div>
+</div></footer>
+
+<!-- Data: one file per EADA year. To add a year, add its file to wspending-data/ and one line here (and its CPI to cpi.js). -->
+<script src="wspending-data/programs.js"></script>
+<script src="wspending-data/cpi.js"></script>
+<script src="wspending-data/men-spp.js"></script>
+<script src="wspending-data/eada-2015-16.js"></script>
+<script src="wspending-data/eada-2016-17.js"></script>
+<script src="wspending-data/eada-2017-18.js"></script>
+<script src="wspending-data/eada-2018-19.js"></script>
+<script src="wspending-data/eada-2019-20.js"></script>
+<script src="wspending-data/eada-2020-21.js"></script>
+<script src="wspending-data/eada-2021-22.js"></script>
+<script src="wspending-data/eada-2022-23.js"></script>
+<script src="wspending-data/eada-2023-24.js"></script>
+<script src="wspending-data/eada-2024-25.js"></script>
+<script>
+{
+const P=WSP.programs, Y=Object.keys(WSP.years).sort(), LAST=Y[Y.length-1];
+const yl=y=>y.slice(0,4)+'–'+y.slice(5);
+const C=['All',...new Set(P.map(d=>d.c))];
+const TY=[['all','All'],['pub','Public'],['priv','Private'],['nc','Has soccer-only detail']];
+const MEN=WSP.men||{};
+const TN={P:'Public',S:'Public (state-related)',D:'Public (limited records)',N:'Private nonprofit',F:'Private for-profit',A:'Service academy'};
+const CL={F:'Division I FBS',C:'Division I FCS',N:'Division I without football','2':'Division II',O:'another category (independent or transitioning)'};
+const REC={P:['Public','Open records law generally reaches the NCAA financial report, which shows spending by sport.'],S:['Limited','State-related university: largely exempt from Pennsylvania’s Right-to-Know Law, which requires only limited annual financial filings.'],D:['Limited','Delaware FOIA covers University of Delaware records only where they relate to spending state funds.'],N:['Private','Not subject to state open-records laws. The NCAA financial report is not public, so EADA is the only required disclosure.'],F:['Private','Not subject to state open-records laws. EADA lists the school as private for-profit.'],A:['None','Federal service academy: does not file EADA reports, and athletics run through a private athletic association.']};
+const F_=['cls','p','op','rv','x','hc','ac','aid','rec','hcs','acs','um','mx'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=v=>v==null?'—':v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v);
+const Mf=v=>v==null?'—':'$'+Math.round(v).toLocaleString('en-US');
+const med=a=>{a=a.filter(v=>v!=null);if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+let yr=LAST,bs=Y[0],real=false,conf=new Set(),typ='all',sk='spp',sd=-1,ctx=false,open=new Set();
+const k=y=>real?WSP.cpi[LAST]/WSP.cpi[y]:1;
+// one year's record for a program (dollar fields scaled when real is on)
+const DOL=['op','rv','x','aid','rec','hcs','acs','mx'];
+function rec(d,y){const r=d.id&&WSP.years[y].rows[d.id];if(!r)return null;const o={y};F_.forEach((f,i)=>o[f]=r[i]);if(o.x==null)return o;const f=k(y);DOL.forEach(g=>{if(o[g]!=null)o[g]*=f});o.spp=o.p?o.x/o.p:null;const mm=MEN[y]&&MEN[y][d.id];o.mspp=mm&&mm[1]?mm[0]/mm[1]*f:null;o.mp=mm?mm[1]:null;o.wm=o.spp&&o.mspp?o.spp/o.mspp-1:null;o.apa=o.um?o.aid/o.um:null;o.co=o.hc+o.ac;const n=WSP.years[y].ncaa[d.id];if(n){o.nc={...n};['aid','hcp','acp','tp','rec','tot'].forEach(g=>{if(o.nc[g]!=null)o.nc[g]*=f})}return o}
+function rows(){P.forEach(d=>{d.r=rec(d,yr);const b=rec(d,bs);d.chg=(yr!==bs&&d.r&&d.r.spp&&b&&b.spp)?d.r.spp/b.spp-1:null;d.bd2=!!(b&&b.cls==='2');d.rsw=(d.chg!=null&&b.p)?d.r.p/b.p-1:null})}
+const pct=v=>v==null?'—':`<span class="ch ${v>0?'u':'d'}">${v>0?'+':v<0?'−':''}${Math.abs(Math.round(v*100))}%</span>`;
+const R=(d,f)=>d.r?d.r[f]:null;
+let MX=1;
+const COLS=[
+ {k:'n',l:'Program',s:d=>d.n,f:d=>`<b>${esc(d.n)}${d.r&&d.r.cls==='2'?'<span class="d2" title="Listed as Division II this year">D2</span>':''}</b><span>${esc(d.c)}</span>`},
+ {k:'t',l:'Type',cl:'l',s:d=>d.t,f:d=>`<span class="tg${REC[d.t][0]==='Limited'||REC[d.t][0]==='None'?' lim':''}">${d.t==='A'?'Academy':d.t==='N'||d.t==='F'?'Private':'Public'}</span>`},
+ {k:'x',l:'Total spend',s:d=>R(d,'x'),f:d=>M(R(d,'x'))},
+ {k:'p',l:'Players',s:d=>R(d,'x')==null?null:R(d,'p'),f:d=>R(d,'x')==null?'—':R(d,'p')},
+ {k:'spp',l:'Per player',s:d=>R(d,'spp'),f:d=>R(d,'spp')==null?'—':`<span class="pp">${M(d.r.spp)}<span class="tr"><i style="--w:${Math.max(4,Math.min(100,d.r.spp/MX*100))}%"></i></span></span>`},
+ {k:'chg',l:'Change per player',dyn:1,s:d=>d.chg,f:d=>pct(d.chg)+(d.chg!=null&&d.bd2?'<span class="d2" title="Compared with a Division II year">from D2</span>':'')+(d.rsw!=null&&Math.abs(d.rsw)>=.25?`<span class="d2" title="Roster went from ${rec(d,bs).p} to ${d.r.p} players, which moves spend per player">roster ${d.rsw>0?'+':'−'}${Math.abs(Math.round(d.rsw*100))}%</span>`:'')},
+ {k:'op',l:'Game-day',s:d=>R(d,'op'),f:d=>M(R(d,'op'))},
+ {k:'rv',l:'Revenue',s:d=>R(d,'rv'),f:d=>M(R(d,'rv'))},
+ {k:'wm',l:'Vs. men’s per player',s:d=>R(d,'wm'),f:d=>R(d,'wm')==null?'—':`<span title="Men's soccer: ${M(d.r.mspp)} per player">${pct(d.r.wm)}</span>`},
+ {k:'co',l:'Coaches (head + asst.)',s:d=>R(d,'co'),f:d=>R(d,'x')==null?'—':`${d.r.hc} + ${d.r.ac}`},
+ {k:'naid',l:'Soccer scholarships',nc:1,s:d=>d.r?.nc?.aid,f:d=>d.r?.nc?M(d.r.nc.aid):'—'},
+ {k:'nco',l:'Soccer coach pay (head + asst.)',nc:1,s:d=>d.r?.nc?d.r.nc.hcp+d.r.nc.acp+(d.r.nc.tp||0):null,f:d=>d.r?.nc?M(d.r.nc.hcp+d.r.nc.acp+(d.r.nc.tp||0)):'—'},
+ {k:'nrec',l:'Soccer recruiting',nc:1,s:d=>d.r?.nc?.rec,f:d=>d.r?.nc?M(d.r.nc.rec):'—'},
+ {k:'rec',l:'Women’s recruiting (all teams)',c:1,s:d=>R(d,'rec'),f:d=>M(R(d,'rec'))},
+ {k:'aid',l:'Women’s athletic aid (all teams)',c:1,s:d=>R(d,'aid'),f:d=>M(R(d,'aid'))},
+ {k:'apa',l:'Aid per female athlete',c:1,s:d=>R(d,'apa'),f:d=>M(R(d,'apa'))},
+ {k:'hcs',l:'Avg. head coach pay, women’s teams',c:1,s:d=>R(d,'hcs'),f:d=>M(R(d,'hcs'))},
+ {k:'acs',l:'Avg. asst. coach pay, women’s teams',c:1,s:d=>R(d,'acs'),f:d=>M(R(d,'acs'))}];
+const cols=()=>COLS.filter(c=>(ctx||!c.c)&&(!c.dyn||yr!==bs));
+const colLabel=c=>c.k==='chg'?`Per player vs. ${yl(bs)}`:c.l;
+function seg(el,items,isOn,click){el.innerHTML=items.map(([k,l])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${isOn(k)}">${esc(l)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)click(b.dataset.k)}}
+function controls(){
+ seg($('conf'),C.map(c=>[c,c]),k=>k==='All'?!conf.size:conf.has(k),k=>{if(k==='All')conf.clear();else conf.has(k)?conf.delete(k):conf.add(k);if(conf.size===C.length-1)conf.clear();render()});
+ seg($('typ'),TY,k=>k===typ,k=>{typ=k;render()});
+}
+const hasNc=d=>Y.some(y=>d.id&&WSP.years[y].ncaa[d.id]);
+function list(){const q=$('q').value.trim().toLowerCase();return P.filter(d=>(!conf.size||conf.has(d.c))&&(typ==='all'||(typ==='nc'?hasNc(d):typ==='pub'?'PSD'.includes(d.t):'NF'.includes(d.t)))&&(!q||d.n.toLowerCase().includes(q)||(d.s||'').toLowerCase().includes(q)))}
+
+/* ---- line chart: x = years, series = [{name,vals,cls}], first series is the subject ---- */
+let TIPS=new Map(),uid=0;
+function chart(series,{h=200,cur=null,fmt=M,lab=true}={}){
+ const W=640,L=58,Rr=lab&&series.length>1?118:22,T=14,B=30,n=Y.length,id='c'+(++uid);
+ const all=series.flatMap(s=>s.vals).filter(v=>v!=null);if(!all.length)return '<p>No figures in any year.</p>';
+ let lo=0,hi=Math.max(...all)*1.08;
+ const step=[1e3,2e3,5e3,1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6,2e6,5e6].find(s=>hi/s<=5)||1e7;hi=Math.ceil(hi/step)*step;
+ const x=i=>L+(W-L-Rr)*(n===1?.5:i/(n-1)),yv=v=>T+(h-T-B)*(1-(v-lo)/(hi-lo));
+ let g='';for(let v=lo;v<=hi+1;v+=step)g+=`<line class="ax" x1="${L}" x2="${W-Rr}" y1="${yv(v)}" y2="${yv(v)}"/><text x="${L-8}" y="${yv(v)+4}" text-anchor="end">${M(v)}</text>`;
+ Y.forEach((y,i)=>{if(n<=6||i%2===(n-1)%2||i===n-1)g+=`<text x="${x(i)}" y="${h-8}" text-anchor="middle">${y.slice(2,4)}–${y.slice(5)}</text>`});
+ series.slice().reverse().forEach(s=>{let d='',pen=false;s.vals.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+yv(v).toFixed(1);pen=true});g+=`<path class="${s.cls}" d="${d}"/>`;
+  if(s.cls==='ln')s.vals.forEach((v,i)=>{if(v!=null)g+=`<circle class="pt${Y[i]===cur?' on':''}" cx="${x(i)}" cy="${yv(v)}" r="${Y[i]===cur?5.5:4}"/>`});
+  if(lab&&series.length>1){const j=s.vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();if(j!=null)g+=`<text class="lab" x="${x(j)+10}" y="${yv(s.vals[j])+4}" data-s="${esc(s.name)}">${esc(s.name)}</text>`}});
+ g+=`<line class="xh" id="${id}x" y1="${T}" y2="${h-B}" visibility="hidden"/>`;
+ Y.forEach((y,i)=>{const w=(W-L-Rr)/Math.max(1,n-1);g+=`<rect class="hit" data-i="${i}" x="${x(i)-w/2}" y="0" width="${w}" height="${h}"/>`});
+ TIPS.set(id,{series,fmt,x,W});
+ return `<div class="chart" data-c="${id}"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(series[0].name)} by year">${g}</svg><div class="tip" hidden></div></div>`;
+}
+// keep the two end labels from colliding
+function fixLabels(root){root.querySelectorAll('.chart svg').forEach(s=>{const t=[...s.querySelectorAll('text.lab')];if(t.length===2){const [a,b]=t.map(e=>+e.getAttribute('y'));if(Math.abs(a-b)<16){const up=a<b?0:1;t[up].setAttribute('y',(Math.min(a,b)+Math.max(a,b))/2-8);t[1-up].setAttribute('y',(Math.min(a,b)+Math.max(a,b))/2+12)}}})}
+document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.closest('.chart rect.hit');document.querySelectorAll('.chart .tip:not([hidden])').forEach(t=>{if(!h||t.parentNode!==h.closest('.chart')){t.hidden=true;t.parentNode.querySelector('.xh').setAttribute('visibility','hidden')}});if(!h)return;
+ const box=h.closest('.chart'),c=TIPS.get(box.dataset.c);if(!c)return;const i=+h.dataset.i,tip=box.querySelector('.tip'),xh=box.querySelector('.xh');
+ xh.setAttribute('x1',c.x(i));xh.setAttribute('x2',c.x(i));xh.setAttribute('visibility','visible');
+ tip.innerHTML=`<b>${yl(Y[i])}</b><br>`+c.series.map(s=>`${esc(s.name)}: <b>${s.vals[i]==null?'no figure':c.fmt(s.vals[i])}</b>`).join('<br>');tip.hidden=false;
+ const r=box.getBoundingClientRect(),px=c.x(i)/c.W*r.width;tip.style.top='4px';tip.style.left=Math.min(Math.max(0,px+12),r.width-tip.offsetWidth)+'px';if(px+12+tip.offsetWidth>r.width)tip.style.left=Math.max(0,px-12-tip.offsetWidth)+'px'});
+
+const medYear=(L,y)=>med(L.map(d=>{const r=rec(d,y);return r&&r.spp}));
+function detail(d,L){const r=REC[d.t],o=d.r;
+ const hist=Y.map(y=>rec(d,y));
+ const others=Y.map(y=>medYear(L,y));
+ const body=o&&o.x!=null?`<p>${yl(yr)}: total ${Mf(o.x)} for ${o.p} players (${Mf(o.spp)} each). Game-day ${Mf(o.op)}. Revenue ${Mf(o.rv)}.${o.cls!=='F'&&o.cls!=='C'&&o.cls!=='N'?` EADA listed the school in ${CL[o.cls]} this year.`:''}</p>
+${o.nc?`<p><b>Soccer-only, from the school's NCAA financial report:</b> ${Mf(o.nc.aid)} in athletic scholarships (${o.nc.eq} scholarship equivalents shared by ${o.nc.rcp} players), head coach ${Mf(o.nc.hcp)}, ${o.nc.acn} assistant coaches ${Mf(o.nc.acp)} combined (salary, benefits and bonuses${o.nc.tp?`, plus ${Mf(o.nc.tp)} paid to the soccer coaches by a third party`:''}), recruiting ${Mf(o.nc.rec)}, total ${Mf(o.nc.tot)}. <a href="${esc(o.nc.src)}">NCAA report</a> (${esc(o.nc.by)}).</p>`:''}${o.mspp!=null?`<p><b>Men's soccer at the same school, ${yl(yr)}:</b> ${Mf(o.mspp)} per player for ${o.mp} players. Women's soccer spent ${o.wm>=0?Math.round(o.wm*100)+'% more':Math.round(-o.wm*100)+'% less'} per player.</p>`:''}<p>All women's teams: ${Mf(o.rec)} recruiting, ${Mf(o.aid)} athletic aid for ${o.um} female athletes, all-sport women's spending ${Mf(o.mx)}. Soccer is ${Math.round(o.x/o.mx*100)}% of women's team spending.</p>`
+ :d.id?`<p>No women's soccer figures in the ${yl(yr)} EADA file.</p>`:'<p>No EADA filing, so there are no spending figures for this program.</p>';
+ const tr=d.id&&hist.some(h=>h&&h.x!=null)?`<div class="tw"><div><h3>Spend per player${real?` (${yl(LAST)} dollars)`:''}</h3>${chart([{name:d.n,vals:hist.map(h=>h&&h.spp),cls:'ln'},{name:'Selection median',vals:others,cls:'ln2'}],{cur:yr})}${hist.some(h=>h&&h.mspp)?`<h3 style="margin-top:14px">Women's and men's soccer, per player</h3>${chart([{name:'Women',vals:hist.map(h=>h&&h.spp),cls:'ln'},{name:'Men',vals:hist.map(h=>h&&h.mspp),cls:'ln2'}],{cur:yr})}`:''}</div>
+<div><h3>Every year</h3><div class="scroll" style="border:0"><table class="yt"><thead><tr><th class="l">Season</th><th>Total</th><th>Players</th><th>Per player</th><th>Men’s per player</th><th>Game-day</th><th>Coaches</th></tr></thead><tbody>${hist.map((h,i)=>{const pv=i?hist[i-1]:null,sw=h&&h.p&&pv&&pv.p?h.p/pv.p-1:null;return `<tr${Y[i]===yr?' class="cur"':''}><td class="l">${yl(Y[i])}${h&&h.cls==='2'?' <span class="d2">D2</span>':''}</td>${h&&h.x!=null?`<td>${M(h.x)}</td><td>${h.p}${sw!=null&&Math.abs(sw)>=.25?` <span class="d2" title="Roster changed from ${pv.p} the year before">roster ${sw>0?'+':'−'}${Math.abs(Math.round(sw*100))}%</span>`:''}</td><td>${M(h.spp)}</td><td>${M(h.mspp)}</td><td>${M(h.op)}</td><td>${h.hc} + ${h.ac}</td>`:'<td colspan="6" class="l">no figures</td>'}</tr>`}).join('')}</tbody></table></div></div></div>`:'';
+ return `<tr class="dt"><td colspan="${cols().length}"><div><div class="dl">
+<p><b>${esc(d.s||d.n)}</b>${d.st?', '+esc(d.st):''}<br>${esc(TN[d.t])}${d.id?' · EADA ID '+d.id:''}</p>
+<p><b>Records access: ${esc(r[0])}.</b> ${esc(r[1])}</p>${body}</div>${tr}</div></td></tr>`}
+
+function render(){
+ controls();rows();TIPS.clear();
+ const L=list(),col=COLS.find(c=>c.k===sk);
+ const F=L.filter(d=>d.r&&d.r.x!=null);
+ MX=Math.max(1,...F.map(d=>d.r.spp));
+ L.sort((a,b)=>{const x=col.s(a),y=col.s(b);if(x==null&&y==null)return a.n.localeCompare(b.n);if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*sd||a.n.localeCompare(b.n)});
+ const mT=med(F.map(d=>d.r.x)),mP=med(F.map(d=>d.r.spp));
+ const hi=[...F].sort((a,b)=>b.r.spp-a.r.spp)[0],lo=[...F].sort((a,b)=>a.r.spp-b.r.spp)[0];
+ const mB=yr!==bs?medYear(F,bs):null;
+ $('find').textContent=F.length?(F.length>1?`In ${yl(yr)}, ${hi.n} spent the most per player (${M(hi.r.spp)}), ${Math.round(hi.r.spp/lo.r.spp*10)/10}× as much as ${lo.n} (${M(lo.r.spp)}).`:`${F[0].n} spent ${M(F[0].r.spp)} per player in ${yl(yr)}.`):`No program with ${yl(yr)} figures matches this selection.`;
+ const pub=F.filter(d=>'PSD'.includes(d.t)),pri=F.filter(d=>'NF'.includes(d.t));
+ const chg=mB&&mP?mP/mB-1:null;
+ $('kf').innerHTML=`<div><span class="n">${M(mP)}</span><small>median spend per player, ${yl(yr)}, ${F.length} programs with figures</small></div>${chg!=null?`<div><span class="n">${chg>0?'+':chg<0?'−':''}${Math.abs(Math.round(chg*100))}%</span><small>change in that median since ${yl(bs)} (${M(mB)}), same selection${real?', after inflation':', before inflation'}</small></div>`:''}<div><span class="n">${M(mT)}</span><small>median total spend per program</small></div><div><span class="n">${M(med(pub.map(d=>d.r.spp)))}</span><small>median per player, public (${pub.length})</small></div><div><span class="n">${M(med(pri.map(d=>d.r.spp)))}</span><small>median per player, private (${pri.length})</small></div>`;
+ const tv=Y.map(y=>medYear(L,y));
+ $('trend').innerHTML=chart([{name:'Median per player',vals:tv,cls:'ln'}],{h:240,cur:yr,lab:false});
+ $('trp').textContent=`For the ${L.length} programs in your current selection, ${real?`in ${yl(LAST)} dollars`:'in dollars of each year (turn on “Adjust for inflation” to compare in today’s dollars)'}. The highlighted point is the season shown in the table. Point at a year to see its figure.`;
+ const ynote=WSP.years[yr].note;$('ynote').hidden=!ynote;$('ynote').textContent=ynote?`${yl(yr)}: ${ynote}`:'';
+ const cs=cols();
+ $('th').innerHTML='<tr>'+cs.map(c=>`<th class="${c.c?'ctx ':''}${c.nc?'ncc ':''}${c.cl||''}"${c.k===sk?` aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-k="${c.k}">${esc(colLabel(c))} <span class="ar" aria-hidden="true">${c.k===sk?(sd>0?'▲':'▼'):'↕'}</span></button></th>`).join('')+'</tr>';
+ $('tb').innerHTML=L.length?L.map(d=>`<tr class="${d.r&&d.r.x!=null?'':'na'}" tabindex="0" aria-expanded="${open.has(d.n)}" data-n="${esc(d.n)}">`+cs.map(c=>`<td class="${c.c?'ctx ':''}${c.nc?'ncc ':''}${c.cl||''}">${c.f(d)}</td>`).join('')+'</tr>'+(open.has(d.n)?detail(d,L):'')).join(''):`<tr><td colspan="${cs.length}">No program matches.</td></tr>`;
+ fixLabels(document);
+ try{localStorage.setItem('d1wsp',JSON.stringify({c:[...conf],t:typ,k:sk,d:sd,x:ctx,y:yr,b:bs,r:real}))}catch(e){}
+}
+try{const v=JSON.parse(localStorage.getItem('d1wsp')||'null');if(v){conf=new Set((v.c||[]).filter(c=>C.includes(c)));if(TY.some(t=>t[0]===v.t))typ=v.t;if(COLS.some(c=>c.k===v.k)){sk=v.k;sd=v.d===1?1:-1}ctx=!!v.x;if(Y.includes(v.y))yr=v.y;if(Y.includes(v.b))bs=v.b;real=!!v.r}}catch(e){}
+const opts=sel=>Y.slice().reverse().map(y=>`<option value="${y}"${y===sel?' selected':''}>${yl(y)}${y===LAST?' (latest)':''}</option>`).join('');
+$('yr').innerHTML=opts(yr);$('bs').innerHTML=opts(bs);
+$('yr').onchange=e=>{yr=e.target.value;render()};
+$('bs').onchange=e=>{bs=e.target.value;if(sk==='chg'&&bs===yr){sk='spp';sd=-1}render()};
+$('realtx').textContent=`Adjust for inflation (show ${yl(LAST)} dollars)`;
+$('real').checked=real;$('real').onchange=e=>{real=e.target.checked;render()};
+$('ctx').checked=ctx;$('ctx').onchange=e=>{ctx=e.target.checked;if(!ctx&&COLS.find(c=>c.k===sk).c){sk='spp';sd=-1}render()};
+$('q').oninput=render;
+$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sk)sd=-sd;else{sk=k;sd=(k==='n'||k==='t')?1:-1}render();const nb=document.querySelector(`#th button[data-k="${k}"]`);nb&&nb.focus()};
+const tog=r=>{const n=r.dataset.n;open.has(n)?open.delete(n):open.add(n);render();const x=document.querySelector(`#tb tr[data-n="${CSS.escape(n)}"]`);x&&x.focus()};
+$('tb').onclick=e=>{if(e.target.closest('tr.dt'))return;const r=e.target.closest('tr[data-n]');if(r)tog(r)};
+$('tb').onkeydown=e=>{const r=e.target.closest('tr[data-n]');if(r&&e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(r)}};
+render();
+}
+</script>
+</body></html>
