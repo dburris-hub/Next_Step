@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-6%2048%2042%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-6%22%20width%3D%2248%22%20height%3D%2242%22%20rx%3D%2210%22%20fill%3D%22%230a0a0a%22/%3E%3Cpath%20fill%3D%22%23fafafa%22%20d%3D%22M2.0%2026V8.1L4.0%205.5L6.0%208.1V26zM8.4%2026V8.1L10.4%205.5L12.4%208.1V26zM14.8%2026V8.1L16.8%205.5L18.8%208.1V26zM29.2%2026V8.1L31.2%205.5L33.2%208.1V26zM35.6%2026V8.1L37.6%205.5L39.6%208.1V26z%22/%3E%3Cpath%20fill%3D%22%23fafafa%22%20d%3D%22M1%2011H19.8l1.2%201-1.2%201H1zM28.6%2011H40.4V13H28.6l-1.4-.9zM1%2019.5H19.8l1.2%201-1.2%201H1zM28.6%2019.5H40.4V21.5H28.6l-1.4-.9z%22/%3E%3Cpath%20transform%3D%22rotate%2816%2024.3%2026%29%22%20d%3D%22M22.3%2026V9.1L24.3%206.5L26.3%209.1V26z%22%20fill%3D%22%2310b981%22/%3E%3C/svg%3E">
+<title>D2 Women's Soccer Program Finder</title>
+<meta name="claude:search" content="A free guide to all 260 NCAA Division II women's soccer programs in 21 conferences. Filter by region, conference, state, cost after grants, admissions, size and setting, compare five years of conference and NCAA tournament results, and browse a conference-by-conference table. Dark pitch-green header with program cards below, like a scouting board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafafa,#0a0a0a);--ink:light-dark(#0a0a0a,#ededed);--mut:light-dark(#666,#a1a1a1);
+--line:light-dark(#eaeaea,#1f1f1f);--line2:light-dark(#d4d4d4,#333);--card:light-dark(#fff,#111);
+--soft:light-dark(#f4f4f5,#171717);--acc:#10b981;--acc-ink:light-dark(#047857,#34d399);--acc-soft:light-dark(#ecfdf5,#06281c);
+--sh:0 1px 2px rgb(0 0 0/.04),0 1px 1px rgb(0 0 0/.02);--sh2:0 2px 4px rgb(0 0 0/.04),0 12px 32px -8px rgb(0 0 0/.12);
+--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Geist,Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+</style></head><body>
+<style>
+.sw{position:relative;z-index:20;background:rgb(10 10 10/.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ffffff14}
+.sw .wrap{display:flex;flex-wrap:wrap;gap:4px;padding-block:10px;align-items:center}
+.sw a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 14px;border-radius:8px;color:#a1a1a1;text-decoration:none;font-weight:500;font-size:14px;line-height:1.2;transition:color .15s,background .15s}
+.sw a span{font-size:12px;font-weight:400;color:#737373}
+.sw a[aria-current=page]{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #ffffff1f}
+.sw a[aria-current=page] span{color:#a1a1a1}
+.sw a:not([aria-current]):hover{color:#fff;background:#ffffff0a}
+.sw .grp{display:flex;gap:2px;padding:3px;border-radius:11px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff14}
+.sw .grp a{min-height:40px;padding:4px 12px}
+.sw .gl{font-size:12px;color:#a1a1a1;margin:0 2px 0 10px}
+.sw .grp a[aria-current=page]{background:#10b981;color:#022c22;font-weight:600;box-shadow:0 0 0 1px #34d399,0 4px 14px -4px rgb(16 185 129/.6)}
+.sw .grp a[aria-current=page] span{color:#064e3b}
+.sw .grp a:not([aria-current]){color:#8a8a8a}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 2px;margin-right:8px;border-right:1px solid #ffffff1a;color:#fafafa}
+.brand .mark{width:42px;height:30px;flex:none}
+@media(min-width:641px){.sw{position:sticky;top:0}}
+@media(max-width:640px){.brand{padding-right:10px;margin-right:2px;border-right:0}.sw .gl{display:none}.sw .grp a span{display:none}.sw .grp a{padding:4px 11px}}
+</style>
+<nav class="sw" aria-label="Soccer program finders by division"><div class="wrap"><span class="brand" role="img" aria-label="Unfenced Commons"><svg class="mark" viewBox="0 0 42 30" aria-hidden="true"><path fill="currentColor" d="M2.0 26V8.1L4.0 5.5L6.0 8.1V26zM8.4 26V8.1L10.4 5.5L12.4 8.1V26zM14.8 26V8.1L16.8 5.5L18.8 8.1V26zM29.2 26V8.1L31.2 5.5L33.2 8.1V26zM35.6 26V8.1L37.6 5.5L39.6 8.1V26z"/><path fill="currentColor" d="M1 11H19.8l1.2 1-1.2 1H1zM28.6 11H40.4V13H28.6l-1.4-.9zM1 19.5H19.8l1.2 1-1.2 1H1zM28.6 19.5H40.4V21.5H28.6l-1.4-.9z"/><path transform="rotate(16 24.3 26)" d="M22.3 26V9.1L24.3 6.5L26.3 9.1V26z" fill="#10b981"/></svg></span><span class="gl">Division</span><div class="grp"><a href="wfinder.html">D1<span>positions &amp; rosters</span></a><a href="d2wfinder.html" aria-current="page">D2<span>conferences &amp; schools</span></a><a href="d3wfinder.html">D3<span>conferences &amp; schools</span></a></div><span class="gl">Program</span><div class="grp"><a href="d2wfinder.html" aria-current="page">Women's</a><a href="d2mfinder.html">Men's</a></div></div></nav>
+
+<style>
+header{color-scheme:dark;background:#0a0a0a radial-gradient(ellipse 80% 60% at 50% -10%,rgb(16 185 129/.22),transparent 70%);color:#ededed;position:relative;border-bottom:1px solid #1f1f1f}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgb(16 185 129/.5),transparent)}
+header .wrap{position:relative;padding-block:clamp(40px,7vw,80px) clamp(28px,4vw,44px)}
+header h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;background:linear-gradient(180deg,#fff 30%,#a3a3a3);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:18ch}
+header p{margin:18px 0 0;color:#a1a1a1;max-width:66ch;font-size:16px;line-height:1.65}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px!important;padding:5px 12px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff08;color:#d4d4d4!important;font-size:13px!important;font-weight:500;line-height:1.3!important}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.howto{margin-top:28px;background:#ffffff08;border:1px solid #ffffff14;border-radius:14px;padding:18px 20px;max-width:66ch}
+.howto h2{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a1;margin-bottom:10px}
+.howto ul{margin:0;padding-left:18px;color:#d4d4d4;font-size:15px}.howto li{margin:6px 0}.howto li::marker{color:var(--acc)}
+.howto b{color:#fff;font-weight:500}
+.howto .tip{margin:14px 0 0;padding-top:14px;border-top:1px solid #ffffff14;color:#d4d4d4;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.qi{flex:none;width:20px;height:20px;border-radius:6px;background:rgb(16 185 129/.15);color:#34d399;box-shadow:inset 0 0 0 1px rgb(16 185 129/.35);font-weight:600;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.ctl{display:grid;gap:22px;margin-top:36px;grid-template-columns:1fr}.ctl .full{grid-column:1/-1}
+@media(min-width:640px){.ctl{grid-template-columns:minmax(0,320px) minmax(0,380px) 1fr}}
+.ctl label,.ctl .lb{display:block;font-size:12px;color:#a1a1a1;margin-bottom:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff05;color:#d4d4d4;cursor:pointer;font-weight:500;font-size:14px;transition:background .15s,border-color .15s,color .15s}
+.seg button:hover{border-color:#ffffff3d;color:#fff}
+.seg button[aria-pressed=true]{background:#fafafa;border-color:#fafafa;color:#0a0a0a}
+.seg.sm button{min-height:40px;padding:0 13px;font-size:13px}
+.seg button small{opacity:.6;font:12px var(--mono);margin-left:5px}
+.ctl select,.ctl input{width:100%;min-height:44px;border-radius:10px;border:1px solid #ffffff1f;padding:0 14px;background:#ffffff0a;color:#fafafa;-webkit-appearance:none;appearance:none}
+.ctl select{background-image:linear-gradient(45deg,transparent 50%,#a1a1a1 50%),linear-gradient(135deg,#a1a1a1 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.ctl select:focus,.ctl input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgb(16 185 129/.25)}
+.ctl input::placeholder{color:#737373}
+.ctl select option{background:#171717;color:#fafafa}
+.more{grid-column:1/-1;border:1px solid #ffffff14;border-radius:14px;background:#ffffff05}
+.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:500;font-size:14px;color:#34d399;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{font:500 12px var(--mono);color:#a1a1a1}
+.mg{display:grid;gap:16px;padding:4px 18px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:#d4d4d4!important;cursor:pointer;margin:0!important}
+.chk input{width:20px;min-height:20px;height:20px;accent-color:var(--acc);-webkit-appearance:auto;appearance:auto}
+.cnt{margin-top:28px;font:13px/1.4 var(--mono);color:#a1a1a1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cnt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgb(16 185 129/.2);flex:none}
+.cnt button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffffff1f;background:transparent;color:#d4d4d4;cursor:pointer;font:500 13px Geist,system-ui,sans-serif}
+.cnt button:hover{color:#fff;border-color:#ffffff3d}
+</style>
+<header><div class="wrap">
+<p class="eyebrow">For players looking outside Division I</p>
+<h1>D2 Women's Soccer Program Finder</h1>
+<p>Every one of the 260 NCAA Division II women's soccer programs in 21 conferences plus independents, with five seasons of conference and NCAA results next to the school facts that shape the decision: athletic aid, cost after grants, admissions, graduation, size and setting. Updated Dec 18, 2026.</p>
+<div class="howto"><h2>How to use it</h2><ul>
+<li><b>Start with a region or a conference.</b> Tap one to focus, tap more to add, or tap All.</li>
+<li><b>Narrow by the school.</b> Open "More filters" for state, public or private, setting, size, net price and admissions.</li>
+<li><b>Sort the list.</b> By default programs are grouped by conference, strongest conference record first.</li>
+<li><b>Compare whole conferences</b> with the Conferences view: size, cost, selectivity and NCAA bids side by side.</li>
+<li><b>Open a card</b> with "Season by season and more" for each year's record, finish and the rest of the school profile.</li>
+</ul>
+<p class="tip"><span class="qi" aria-hidden="true">$</span> Division II programs can give athletic scholarships, but most are partial awards that a coach splits across the roster, often stacked with academic aid. Each card shows the school's athletic aid for all its women's teams next to the average net price.</p></div>
+<div class="ctl">
+ <div class="full"><span class="lb">View</span><div class="seg" id="view"><button type="button" data-v="p">Programs</button><button type="button" data-v="c">Conferences</button></div></div>
+ <div class="full"><span class="lb">Region</span><div class="seg" id="reg"></div></div>
+ <div class="full" id="confWrap"><span class="lb">Conference</span><div class="seg sm" id="conf"></div></div>
+ <details class="more" id="moreBox"><summary>More filters <b id="moreN"></b></summary><div class="mg">
+  <div><label for="fState">State</label><select id="fState"><option value="">Any state</option></select></div>
+  <div><label for="fCtl">School type</label><select id="fCtl"><option value="">Public or private</option><option>Public</option><option>Private</option></select></div>
+  <div><label for="fSet">Setting</label><select id="fSet"><option value="">Any setting</option><option>City</option><option>Suburb</option><option>Town</option><option>Rural</option></select></div>
+  <div><label for="fSize">Undergraduates</label><select id="fSize"><option value="">Any size</option><option value="0-1500">Under 1,500</option><option value="1500-3000">1,500 – 3,000</option><option value="3000-6000">3,000 – 6,000</option><option value="6000-999999">6,000 or more</option></select></div>
+  <div><label for="fNp">Average net price</label><select id="fNp"><option value="">Any net price</option><option value="15000">Under $15,000</option><option value="20000">Under $20,000</option><option value="25000">Under $25,000</option><option value="30000">Under $30,000</option><option value="40000">Under $40,000</option></select></div>
+  <div><label for="fAdm">Acceptance rate</label><select id="fAdm"><option value="">Any</option><option value="70-101">70% or higher</option><option value="40-70">40% – 70%</option><option value="20-40">20% – 40%</option><option value="0-20">Under 20%</option></select></div>
+  <div><label for="fRel">Religious affiliation</label><select id="fRel"><option value="">Any</option><option value="1">Religiously affiliated</option><option value="0">Not affiliated</option></select></div>
+  <div><label for="fWx">Winters</label><select id="fWx"><option value="">Any climate</option><option value="mild">Mild (avg low above 32°F)</option><option value="cold">Cold (avg low 20–32°F)</option><option value="vcold">Very cold (avg low under 20°F)</option></select></div>
+  <div><span class="lb">Program</span><label class="chk"><input type="checkbox" id="fNcaa"> Made the NCAA tournament, 2022–26</label><label class="chk"><input type="checkbox" id="fTitle"> Finished first in conference, 2022–26</label></div>
+ </div></details>
+ <div><label for="sort">Sort by</label><select id="sort">
+  <option value="grp">Conference, best record first</option>
+  <option value="cwin">Best conference record, 2022–26</option>
+  <option value="ncaa">NCAA results, 2022–26</option>
+  <option value="np">Lowest net price</option>
+  <option value="accl">Easiest to get in</option>
+  <option value="acc">Most selective</option>
+  <option value="g6">Highest graduation rate</option>
+  <option value="earn">Highest earnings after 10 years</option>
+  <option value="small">Smallest school</option>
+  <option value="large">Largest school</option>
+  <option value="spend">Highest game-day spend per player</option>
+  <option value="warm">Warmest winters</option>
+  <option value="name">Name</option></select></div>
+ <div><label for="q">Find a school</label><input id="q" type="search" placeholder="School, city or state" autocomplete="off" enterkeyhint="search"></div>
+</div>
+<div class="cnt" id="cnt"></div>
+</div></header>
+
+<style>
+main{padding-block:40px 16px}
+.grid{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.gh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:18px 2px 4px;border-bottom:1px solid var(--line)}
+.gh:first-child{padding-top:0}
+.gh h2{font-size:24px;letter-spacing:-.03em}
+.gh span{color:var(--mut);font-size:14px}
+.gh button{margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--acc-ink);cursor:pointer;font-size:13px;font-weight:500}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.c:hover{border-color:var(--line2);box-shadow:var(--sh2)}
+.c h2{font-size:22px;letter-spacing:-.03em;padding-right:40px}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.sub b{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.k{font-size:12px;color:var(--mut);margin-bottom:8px;font-weight:500}
+.yrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.yr{border-radius:8px;padding:6px 0 5px;text-align:center;font:600 13px/1.2 var(--mono);background:var(--soft);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.yr small{display:block;font:400 11px/1.3 var(--mono);opacity:.7;margin-top:2px}
+.yr.r1{background:light-dark(#ecfdf5,#052e1f);color:light-dark(#065f46,#6ee7b7);box-shadow:inset 0 0 0 1px light-dark(#d1fae5,#064e3b)}
+.yr.r2{background:light-dark(#d1fae5,#064e3b);color:light-dark(#065f46,#a7f3d0);box-shadow:none}
+.yr.r3{background:light-dark(#a7f3d0,#065f46);color:light-dark(#064e3b,#d1fae5);box-shadow:none}
+.yr.qf{background:#10b981;color:#022c22;box-shadow:none}
+.yr.sf{background:#047857;color:#fff;box-shadow:none}
+.yr.f{background:light-dark(#fef3c7,#422006);color:light-dark(#92400e,#fcd34d);box-shadow:inset 0 0 0 1px light-dark(#fde68a,#713f12)}
+.yr.ch{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1c1917;box-shadow:0 0 0 1px #d97706}
+.yr.c1{background:var(--acc-soft);color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.big{font:600 26px/1 var(--mono);letter-spacing:-.04em}
+.big small{font:500 13px var(--mono);color:var(--mut);letter-spacing:0;margin-left:6px}
+.ac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;border-top:1px solid var(--line);padding-top:16px}
+.ac b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ac span{font-size:12px;color:var(--mut);line-height:1.35;display:block}
+.tm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.tm b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+details.dd{border-top:1px solid var(--line);margin:0 -22px -22px;padding:0 22px}
+details.dd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;color:var(--acc-ink);list-style:none}
+details.dd summary::-webkit-details-marker{display:none}
+details.dd summary::after{content:"";margin-left:auto;margin-right:4px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details.dd[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+details.dd[open]{padding-bottom:18px}
+.st{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.st th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:4px 6px 6px 0;border-bottom:1px solid var(--line)}
+.st td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
+.st tr:last-child td{border-bottom:0}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:16px}
+.kv div{font-size:13px;color:var(--mut);line-height:1.35}.kv b{display:block;color:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;margin:14px 0 0}
+.note a,.c a{color:var(--acc-ink);font-weight:500;text-decoration:none}.c a:hover{text-decoration:underline}
+.empty{padding:56px 0;color:var(--mut);grid-column:1/-1;text-align:center}
+.qm{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.qm span{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:500;font-size:13px;display:grid;place-items:center}
+.qm:hover span{border-color:var(--acc);color:var(--acc-ink)}
+.moreBtn{display:block;margin:28px auto 0;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:500;cursor:pointer}
+.moreBtn:hover{border-color:var(--acc);color:var(--acc-ink)}
+@media(max-width:640px){.c{padding:18px}details.dd{margin:0 -18px -18px;padding:0 18px}.ac{grid-template-columns:repeat(2,minmax(0,1fr))}.howto{padding:16px}}
+/* conference table */
+.ctab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ctab th{text-align:right;font-size:12px;font-weight:500;color:var(--mut);padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--soft)}
+.ctab th button{all:unset;cursor:pointer;min-height:28px}
+.ctab th button:hover,.ctab th[aria-sort] button{color:var(--acc-ink)}
+.ctab th[aria-sort=descending] button::after{content:" ↓"}.ctab th[aria-sort=ascending] button::after{content:" ↑"}
+.ctab td{text-align:right;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctab th:first-child,.ctab td:first-child{text-align:left;white-space:normal;min-width:190px}
+.ctab tr:last-child td{border-bottom:0}
+.ctab td:first-child button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}
+.ctab td:first-child button:hover{color:var(--acc-ink);text-decoration:underline}
+.ctab td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--acc);vertical-align:middle;margin-right:6px}
+.cintro{color:var(--mut);font-size:14px;margin:0 0 18px;max-width:80ch}
+</style>
+<main class="wrap"><div id="cview" hidden><p class="cintro">Each row summarizes the conference's women's programs that match your region and "More filters" choices. Figures are medians across member schools. Tap a column to sort, or a conference name to see its programs.</p><div class="scroll"><table class="ctab" id="ctab"></table></div></div><div class="grid" id="grid"></div><button type="button" class="moreBtn" id="moreBtn" hidden>Show more programs</button></main>
+
+<style>
+footer{background:var(--card);border-top:1px solid var(--line);margin-top:64px}
+footer .wrap{padding-block:56px;display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer h3{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+footer p,footer li{font-size:14px;margin:0 0 10px;line-height:1.65}
+footer ul{padding-left:18px;margin:0}footer li::marker{color:var(--line2)}
+.lg{display:flex;flex-wrap:wrap;gap:6px}.lg .yr{padding:5px 10px;font-size:12px}
+dialog.help{border:1px solid var(--line);border-radius:16px;padding:0;max-width:min(580px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 24px 64px -12px rgb(0 0 0/.35)}
+dialog.help::backdrop{background:rgb(0 0 0/.5);backdrop-filter:blur(4px)}
+.help .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.help .hd h3{font-size:18px}
+.help .x{min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:22px;cursor:pointer}
+.help .bd{padding:6px 22px 22px;max-height:70vh;overflow:auto}
+.help h4{font-size:15px;margin:20px 0 6px}
+.help p{margin:0 0 8px;font-size:14px;color:var(--mut);line-height:1.65}
+</style>
+<footer><div class="wrap">
+<div><h3>How to read a card</h3>
+<div class="lg"><span class="yr">– not in field</span><span class="yr r1">R1 first round</span><span class="yr r2">R2 second round</span><span class="yr r3">R3 third round</span><span class="yr qf">QF</span><span class="yr sf">SF</span><span class="yr f">F runner-up</span><span class="yr ch">CH champion</span></div>
+<p style="margin-top:10px">The Division II women's tournament takes 56 teams, so some seeded teams skip the first round and their first game shows as R2. Conference finish boxes show the place in the final standings each season; a green outline marks first place. Conference record adds up every conference game from 2022 to 2026 that the standings pages report.</p>
+<p>Division II scholarship money is usually split into partial awards. Ask each coach what aid is realistic for your class year, and compare it with the school's academic aid and net price.</p></div>
+<div><h3>About the data</h3><ul><li><b>Programs:</b> the NCAA's 2026-27 Division II women's soccer sponsorship list, checked Dec 18, 2026. Albany State and Puerto Rico-Río Piedras are left out because the NCAA doesn't list their women's teams for 2026-27.</li>
+<li><b>Seasons, 2022–2026:</b> the official final standings pages of every conference that sponsors D2 soccer, and NCAA.com's official Division II brackets, read Dec 18, 2026. Overall records on most standings pages include postseason games. The PSAC, Conference Carolinas (2023–26) and Mountain East split into divisions, so the finish there is within the division.</li>
+<li><b>Gaps:</b> the CIAA and SIAC standings pages returned errors and independents have no standings, so those cards have few or no season rows. Champion flags mark first place in the regular-season standings; co-champions and conference tournament winners aren't collected yet.</li>
+<li><b>School facts:</b> U.S. Dept. of Education College Scorecard (released Nov 2026): acceptance rate, enrollment, SAT, net price, graduation, earnings and debt. These lag 1–2 years, and test-optional schools often report no SAT range.</li>
+<li><b>Team budgets and athletic aid:</b> each school's federal EADA report for 2024-25: players on the roster at the first game, coaches, game-day spending per player, and athletic scholarship dollars for all of the school's women's teams (not soccer alone). PennWest and Commonwealth University report one combined figure, repeated on each campus card. Texas A&amp;M-Texarkana's figures are from its last NAIA year.</li>
+<li><b>Financial health:</b> a relative score from IPEDS FY2023-24 (enrollment change, tuition dependence, endowment per student and reserves), ranked against other public or other private schools. It compares schools; it does not predict closure.</li>
+<li><b>Weather:</b> NOAA 1991–2020 climate normals from the nearest station.</li></ul></div>
+<div><h3>Coming next</h3><p>Division II rosters (class and position counts, as in the D1 finders) come next, then head coaches and recruiting questionnaire links, conference tournament champions and CIAA and SIAC seasons. Until then, check each program's own roster page before contacting a coach.</p><p>Unfenced Commons keeps this information free for everyone. Spotted an error? It will be corrected in the next update.</p></div>
+</div></footer>
+<dialog class="help" id="help" aria-labelledby="helpTitle"><div class="hd"><h3 id="helpTitle">How to read a card</h3><button class="x" type="button" id="helpClose" aria-label="Close">×</button></div><div class="bd">
+<h4>Name, conference and place</h4><p>The school, the conference its women's team plays in, and the city. Tags show public or private, campus setting, and religious affiliation.</p>
+<h4>Conference record, 2022–2026</h4><p>Wins-losses-ties in conference games over five seasons, and the win rate (a tie counts as half a win). The five boxes below give the finish in the standings each year; a green outline means first place.</p>
+<h4>NCAA tournament, 2022–2026</h4><p>How far the team went in the 56-team Division II tournament each year.</p>
+<div class="lg"><span class="yr">– not in field</span><span class="yr r1">R1</span><span class="yr r2">R2</span><span class="yr r3">R3</span><span class="yr qf">QF</span><span class="yr sf">SF</span><span class="yr f">F</span><span class="yr ch">CH</span></div>
+<h4>School snapshot</h4><p>Acceptance rate, average yearly net price after grants (for students who receive aid), undergraduate enrollment, the share who graduate within six years, the SAT middle 50% where the school reports one (n/r means not reported, usually a test-optional school), and median earnings ten years after starting. All come from the College Scorecard and lag a year or two.</p>
+<h4>Team</h4><p>From the school's 2024-25 federal EADA report: players on the team, whether the head coach is full-time, the number of assistants, and game-day spending per player. For Division II it also shows the school's athletic scholarship spending for all its women's teams, not soccer alone.</p>
+<h4>Season by season and more</h4><p>Each year's overall and conference record, finish and NCAA result, then net price by family income, cost of attendance, retention, class size, Pell and first-generation shares, debt, the relative financial-health tier and the local climate.</p>
+</div></dialog>
+<script src="d2wdata.js"></script>
+<script>
+{
+const D=window.DDATA||[],DIV=2,G='women',PAGE=60;
+const RG=["Northeast", "Mid-Atlantic", "Southeast", "South Central", "Midwest", "West"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fmt=n=>n==null?'–':n.toLocaleString('en-US'),usd=n=>n==null?'–':'$'+Math.round(n).toLocaleString('en-US'),pc=n=>n==null?'–':(n>=10?Math.round(n):n)+'%';
+const ord=n=>{if(n==null)return'–';const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const RC=['','r1','r2','r3','qf','sf','f','ch'],RL=['–','R1','R2','R3','QF','SF','F','CH'],RW=['Did not qualify','First round','Second round','Third round','Quarterfinal','National semifinal','Runner-up','National champion'];
+const YRS=[2022,2023,2024,2025,2026];
+// derived fields
+const CF={};
+D.forEach(p=>{let w=0,l=0,t=0,sc=0,ap=0,best=0,ti=0;const by={};
+ p.s.forEach(x=>{by[x[0]]=x;if(x[10]!=null){w+=x[10];l+=x[11]||0;t+=x[12]||0}sc+=x[5]?[0,1,2,4,7,11,15,20][x[5]]:0;if(x[5]){ap++;best=Math.max(best,x[5])}if(x[4])ti++});
+ const g=w+l+t;Object.assign(p,{by,cw:w,cl:l,ct:t,cg:g,cpct:g?(w+t/2)/g:null,score:sc,apps:ap,best,titles:ti,
+  r26:by[2026]?.[1],srch:norm(p.n+' '+p.city+' '+p.st+' '+p.cf+' '+p.cff)});
+ (CF[p.cf]??={k:p.cf,full:p.cff,rg:p.rg,L:[]}).L.push(p)});
+const CONFS=Object.keys(CF).sort((a,b)=>a.localeCompare(b));
+const st={view:'p',rg:'*',conf:new Set(CONFS),q:'',sort:'grp',f:{},shown:PAGE,csort:['n',-1]};
+const FIDS=['fState','fCtl','fSet','fSize','fNp','fAdm','fRel','fWx','fNcaa','fTitle','fSs'];
+try{const s=JSON.parse(localStorage.getItem('d2finder-'+G)||'null');if(s){st.view=s.view||'p';st.rg=s.rg||'*';st.sort=s.sort||'grp';st.f=s.f||{};if(s.conf){const c=s.conf.filter(x=>CF[x]);if(c.length)st.conf=new Set(c)}}}catch(e){}
+const save=()=>{try{localStorage.setItem('d2finder-'+G,JSON.stringify({view:st.view,rg:st.rg,sort:st.sort,f:st.f,conf:[...st.conf]}))}catch(e){}};
+// states list
+[...new Set(D.map(p=>p.st))].sort().forEach(s=>$('fState').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
+FIDS.forEach(id=>{const e=$(id);if(!e)return;const v=st.f[id];if(v!=null){e.type==='checkbox'?e.checked=!!v:e.value=v}});
+const regConfs=()=>CONFS.filter(c=>st.rg==='*'||CF[c].rg===st.rg);
+function controls(){
+ const rc={};D.forEach(p=>rc[p.rg]=(rc[p.rg]||0)+1);
+ $('reg').innerHTML=[['*','All regions',D.length],...RG.map(r=>[r,r==='National'?'National (UAA)':r,rc[r]||0])].map(([k,l,n])=>`<button type="button" data-r="${esc(k)}" aria-pressed="${st.rg===k}">${esc(l)}<small>${n}</small></button>`).join('');
+ const cs=regConfs(),all=cs.every(c=>st.conf.has(c));
+ $('conf').innerHTML=`<button type="button" data-c="*" aria-pressed="${all}">All${st.rg==='*'?'':' in region'}</button>`+cs.map(c=>`<button type="button" data-c="${esc(c)}" title="${esc(CF[c].full)}" aria-pressed="${!all&&st.conf.has(c)}">${esc(c)}<small>${CF[c].L.length}</small></button>`).join('');
+ [...$('view').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+ $('confWrap').hidden=st.view==='c';
+ $('sort').value=st.sort;
+ const n=FIDS.filter(id=>{const e=$(id);return e&&(e.type==='checkbox'?e.checked:e.value)}).length;
+ $('moreN').textContent=n?`· ${n} on`:'';
+}
+function readF(){st.f={};FIDS.forEach(id=>{const e=$(id);if(e)st.f[id]=e.type==='checkbox'?e.checked:e.value})}
+const rng=v=>v?v.split('-').map(Number):null;
+function schoolOk(p){const f=st.f;
+ if(f.fState&&p.st!==f.fState)return false;
+ if(f.fCtl&&p.ctl!==f.fCtl)return false;
+ if(f.fSet&&p.set!==f.fSet)return false;
+ let r=rng(f.fSize);if(r&&!(p.ug>=r[0]&&p.ug<r[1]))return false;
+ if(f.fNp&&!(p.np!=null&&p.np<+f.fNp))return false;
+ r=rng(f.fAdm);if(r&&!(p.adm!=null&&p.adm>=r[0]&&p.adm<r[1]))return false;
+ if(f.fRel!==''&&f.fRel!=null&&p.rel!==+f.fRel)return false;
+ if(f.fWx){const w=p.wl;if(w==null)return false;if(f.fWx==='mild'&&!(w>32))return false;if(f.fWx==='cold'&&!(w>=20&&w<=32))return false;if(f.fWx==='vcold'&&!(w<20))return false}
+ if(f.fNcaa&&!p.apps)return false;
+ if(f.fTitle&&!p.titles)return false;
+ if(f.fSs&&!p.ss)return false;
+ return true}
+const inReg=p=>st.rg==='*'||p.rg===st.rg;
+function list(){const q=norm(st.q.trim());
+ return D.filter(p=>(q?p.srch.includes(q):inReg(p)&&st.conf.has(p.cf))&&schoolOk(p))}
+const nn=(v,d)=>v==null?d:v;
+const SORTS={
+ grp:(a,b)=>a.cf.localeCompare(b.cf)||nn(b.cpct,-1)-nn(a.cpct,-1)||b.score-a.score||a.n.localeCompare(b.n),
+ cwin:(a,b)=>nn(b.cpct,-1)-nn(a.cpct,-1)||b.cg-a.cg,
+ ncaa:(a,b)=>b.score-a.score||b.apps-a.apps||nn(b.cpct,-1)-nn(a.cpct,-1),
+ np:(a,b)=>nn(a.np,1e9)-nn(b.np,1e9),
+ accl:(a,b)=>nn(b.adm,-1)-nn(a.adm,-1),acc:(a,b)=>nn(a.adm,101)-nn(b.adm,101),
+ g6:(a,b)=>nn(b.g6,-1)-nn(a.g6,-1),earn:(a,b)=>nn(b.earn,-1)-nn(a.earn,-1),
+ small:(a,b)=>nn(a.ug,1e9)-nn(b.ug,1e9),large:(a,b)=>nn(b.ug,-1)-nn(a.ug,-1),
+ spend:(a,b)=>nn(b.e?.[3],-1)-nn(a.e?.[3],-1),warm:(a,b)=>nn(b.wl,-99)-nn(a.wl,-99),
+ name:(a,b)=>a.n.localeCompare(b.n)};
+const SETL={City:'City campus',Suburb:'Suburban campus',Town:'Town campus',Rural:'Rural campus'};
+function card(p){
+ const ncaa=YRS.map(y=>{const x=p.by[y];if(!x)return`<div class="yr" title="${y}: no season row"><span>n/a</span><small>${String(y).slice(2)}</small></div>`;const c=x[5]||0;return`<div class="yr ${RC[c]}" title="${y}: ${RW[c]}">${RL[c]}<small>${String(y).slice(2)}</small></div>`}).join('');
+ const fin=YRS.map(y=>{const x=p.by[y];const f=x?.[3];return`<div class="yr${x?.[4]?' c1':''}" title="${y}: ${x?(f?ord(f)+' in conference'+(x[6]?' division':''):'no finish listed'):'no season row'}">${x&&f?ord(f):'–'}<small>${String(y).slice(2)}</small></div>`}).join('');
+ const tags=[p.ctl,SETL[p.set],p.rel?'Religiously affiliated':'',p.ss==='Women only'?"Women's college":p.ss==='Men only'?"Men's college":'',p.hbcu?'HBCU':''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
+ const rec=p.cg?`<div class="big">${p.cw}-${p.cl}-${p.ct}<small>${Math.round(p.cpct*100)}% win rate</small></div>`:`<div class="big" style="font-size:18px;color:var(--mut)">${p.s.length?'No conference records':'No season data yet'}</div>`;
+ const sat=p.sat?`${p.sat[0]}–${p.sat[1]}`:(p.act?`ACT ${p.act[0]}–${p.act[1]}`:'n/r');
+ const e=p.e;const team=e?`<div class="tm"><span><b>${e[0]}</b> players, 2024-25</span><span>Head coach <b>${e[1]==='Y'?'full-time':e[1]==='N'?'part-time':'–'}</b></span><span><b>${e[2]??'–'}</b> assistants</span><span><b>${usd(e[3])}</b> game-day spend per player</span>${DIV===2&&e[6]!=null?`<span><b>${usd(e[6])}</b> athletic aid, all ${G}'s teams</span>`:''}</div>`:`<div class="tm"><span>No 2024-25 EADA team report.</span></div>`;
+ const rows=YRS.map(y=>{const x=p.by[y];return x?`<tr><td>${y}</td><td>${esc(x[1]||'–')}</td><td>${esc(x[2]||'–')}</td><td>${x[3]?ord(x[3])+(x[4]?' ★':''):'–'}</td><td>${RW[x[5]||0].replace('Did not qualify','–')}</td></tr>`:`<tr><td>${y}</td><td colspan="4" style="color:var(--mut)">No standings row</td></tr>`}).join('');
+ const kv=[['Net price, family income under $30k',usd(p.np0)],['Net price, family income $110k+',usd(p.np110)],['Full cost of attendance',usd(p.coa)],['Tuition'+(p.ctl==='Public'?' in / out of state':''),p.ctl==='Public'?`${usd(p.tin)} / ${usd(p.tout)}`:usd(p.tout)],['First-year retention',pc(p.ret)],['4-year graduation rate',pc(p.g4)],['Students per faculty',p.sfr?p.sfr+' to 1':'–'],['Pell grant recipients',pc(p.pell)],['First-generation students',pc(p.fg)],['Women among undergrads',pc(p.wom)],['Median debt at graduation',usd(p.debt)],['Financial health (relative)',p.fht?`${esc(p.fht)} · ${p.fh}`:'Not scored'],['Undergrad enrollment change since 2020-21',p.enr==null?'–':(p.enr>0?'+':'')+p.enr+'%'],['Winter avg low / summer high',p.wl==null?'–':`${p.wl}°F / ${p.sh}°F`],['Average snowfall',p.snow==null?'–':p.snow+' in a year']].map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('');
+ return`<article class="c"><button class="qm" type="button" data-help aria-label="How to read this card"><span aria-hidden="true">?</span></button>
+<div><h2>${esc(p.n)}</h2><div class="sub"><b title="${esc(p.cff)}">${esc(p.cf)}</b> · ${esc(p.city)}, ${esc(p.st)}</div><div class="tags">${tags}</div></div>
+<div><div class="row"><div class="k">Conference record, 2022–2026</div>${p.titles?`<div class="k" style="color:var(--acc-ink)">${p.titles}× first place</div>`:''}</div>${rec}<div class="yrs" style="margin-top:10px">${fin}</div></div>
+<div><div class="row"><div class="k">NCAA tournament, 2022–2026</div>${p.r26?`<div class="k">2026: ${esc(p.r26)}</div>`:''}</div><div class="yrs">${ncaa}</div></div>
+<div class="ac"><div><b>${p.adm==null?'n/r':pc(p.adm)}</b><span>Acceptance rate</span></div><div><b>${usd(p.np)}</b><span>Avg net price / yr</span></div><div><b>${fmt(p.ug)}</b><span>Undergraduates</span></div><div><b>${pc(p.g6)}</b><span>Graduate in 6 yrs</span></div><div><b>${sat}</b><span>SAT middle 50%</span></div><div><b>${usd(p.earn)}</b><span>Earnings 10 yrs out</span></div></div>
+${team}
+<details class="dd"><summary>Season by season and more</summary>
+<table class="st"><thead><tr><th>Year</th><th>Overall</th><th>Conf.</th><th>Finish</th><th>NCAA</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="kv">${kv}</div>
+<p class="note">${p.note?esc(p.note)+' ':''}${p.by[2026]?.[6]||p.s.some(x=>x[6])?'Some seasons\' finish is within a conference division. ':''}★ = first place in the standings.${p.web?` <a href="${esc(p.web)}" rel="noopener" target="_blank">School website ↗</a>`:''}</p>
+</details></article>`}
+function renderCards(){
+ const L=list().sort(SORTS[st.sort]);const show=L.slice(0,st.shown);let html='',last='';
+ show.forEach(p=>{if(st.sort==='grp'&&p.cf!==last&&!st.q){last=p.cf;const all=L.filter(x=>x.cf===p.cf).length;html+=`<div class="gh"><h2>${esc(p.cf)}</h2><span>${esc(p.cff)} · ${all} program${all>1?'s':''} · ${esc(p.rg)}</span>${st.conf.size>1?`<button type="button" data-only="${esc(p.cf)}">Only this conference</button>`:''}</div>`}html+=card(p)});
+ $('grid').innerHTML=L.length?html:'<p class="empty">No programs match these filters. Try another region or conference, or clear "More filters".</p>';
+ $('moreBtn').hidden=L.length<=st.shown;$('moreBtn').textContent=`Show more programs (${L.length-st.shown} left)`;
+ return L.length}
+const med=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const CCOLS=[['n','Conference'],['k','Programs'],['ug','Median undergrads'],['adm','Median acceptance'],['np','Median net price'],['g6','Median 6-yr grad rate'],['pub','Public'],['bids','NCAA bids 2022–26'],['best','Best NCAA run'],['wl','Median winter low']];
+function renderConf(){
+ const q=norm(st.q.trim());
+ const R=Object.values(CF).filter(c=>st.rg==='*'||c.rg===st.rg).map(c=>{const L=c.L.filter(schoolOk).filter(p=>!q||p.srch.includes(q));if(!L.length)return null;
+  const bids=L.reduce((s,p)=>s+p.apps,0),best=Math.max(0,...L.map(p=>p.best));
+  return{c,n:c.k,k:L.length,ug:med(L.map(p=>p.ug)),adm:med(L.map(p=>p.adm)),np:med(L.map(p=>p.np)),g6:med(L.map(p=>p.g6)),pub:L.filter(p=>p.ctl==='Public').length,bids,best,wl:med(L.map(p=>p.wl)),states:[...new Set(L.map(p=>p.st))].sort().join(', ')}}).filter(Boolean);
+ const[k,dir]=st.csort;R.sort((a,b)=>k==='n'?dir*-1*a.n.localeCompare(b.n):dir*((a[k]??-1e9)-(b[k]??-1e9))||a.n.localeCompare(b.n));
+ const mx=Math.max(1,...R.map(r=>r.bids));
+ $('ctab').innerHTML=`<thead><tr>${CCOLS.map(([c,l])=>`<th scope="col"${st.csort[0]===c?` aria-sort="${(c==='n'?-dir:dir)>0?'descending':'ascending'}"`:''}><button type="button" data-cs="${c}">${l}</button></th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr><td><button type="button" data-go="${esc(r.n)}">${esc(r.n)}</button><small>${esc(r.c.full)} · ${esc(r.states)}</small></td><td>${r.k}</td><td>${fmt(r.ug==null?null:Math.round(r.ug))}</td><td>${pc(r.adm==null?null:Math.round(r.adm))}</td><td>${usd(r.np)}</td><td>${pc(r.g6==null?null:Math.round(r.g6))}</td><td>${r.pub} of ${r.k}</td><td><span class="bar" style="width:${Math.round(r.bids/mx*48)}px"></span>${r.bids}</td><td>${r.best?RW[r.best]:'–'}</td><td>${r.wl==null?'–':Math.round(r.wl)+'°F'}</td></tr>`).join('')}</tbody>`;
+ return R}
+function render(){readF();
+ $('cview').hidden=st.view!=='c';$('grid').hidden=st.view==='c';
+ if(st.view==='c'){$('moreBtn').hidden=true;const R=renderConf();const n=R.reduce((s,r)=>s+r.k,0);$('cnt').innerHTML=`${R.length} conferences · ${n} programs`+resetBtn()}
+ else{const n=renderCards();$('cnt').innerHTML=(n===D.length?`${D.length} programs`:`${n} of ${D.length} programs`)+(st.q?' · searching all conferences':'')+resetBtn()}
+ controls();save()}
+const resetBtn=()=>(st.rg!=='*'||st.conf.size!==CONFS.length||st.q||FIDS.some(id=>{const e=$(id);return e&&(e.type==='checkbox'?e.checked:e.value)}))?'<button type="button" id="reset">Clear filters</button>':'';
+// events
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;render()});
+$('reg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rg=b.dataset.r;st.conf=new Set(CONFS);st.shown=PAGE;render()});
+$('conf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,cs=regConfs();
+ if(c==='*')st.conf=new Set(CONFS);else if(cs.every(x=>st.conf.has(x)))st.conf=new Set([c]);else{st.conf.has(c)?st.conf.delete(c):st.conf.add(c);if(!cs.some(x=>st.conf.has(x)))st.conf=new Set(CONFS)}
+ st.shown=PAGE;render()});
+$('grid').addEventListener('click',e=>{const o=e.target.closest('[data-only]');if(o){st.conf=new Set([o.dataset.only]);st.shown=PAGE;render();$('conf').scrollIntoView({block:'center'});return}
+ const b=e.target.closest('[data-help]');if(b){help.showModal();helpFrom=b}});
+$('ctab').addEventListener('click',e=>{const s=e.target.closest('[data-cs]');if(s){const k=s.dataset.cs;st.csort=st.csort[0]===k?[k,-st.csort[1]]:[k,-1];renderConf();return}
+ const g=e.target.closest('[data-go]');if(g){const c=g.dataset.go;st.view='p';st.rg=CF[c].rg;st.conf=new Set([c]);st.sort='grp';st.q='';$('q').value='';st.shown=PAGE;render();$('grid').scrollIntoView({behavior:'smooth'})}});
+$('cnt').addEventListener('click',e=>{if(!e.target.closest('#reset'))return;st.rg='*';st.conf=new Set(CONFS);st.q='';$('q').value='';FIDS.forEach(id=>{const x=$(id);if(x)x.type==='checkbox'?x.checked=false:x.value=''});st.shown=PAGE;render()});
+FIDS.forEach(id=>{const x=$(id);if(x)x.addEventListener('change',()=>{st.shown=PAGE;render()})});
+$('q').addEventListener('input',e=>{st.q=e.target.value;st.shown=PAGE;render()});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;st.shown=PAGE;render()});
+$('moreBtn').addEventListener('click',()=>{st.shown+=PAGE;render()});
+const help=$('help');let helpFrom=null;
+$('helpClose').addEventListener('click',()=>help.close());
+help.addEventListener('click',e=>{if(e.target===help)help.close()});
+help.addEventListener('close',()=>{if(helpFrom&&document.contains(helpFrom))helpFrom.focus()});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',list().sort(SORTS[st.sort]).map(p=>({Program:p.n,Conference:p.cff,City:p.city+', '+p.st,'Conference record 2022–26':p.cg?`${p.cw}-${p.cl}-${p.ct}`:'','NCAA bids 2022–26':p.apps,'Best NCAA run':p.best?RW[p.best]:'','Acceptance rate':pc(p.adm),'Avg net price':usd(p.np),Undergraduates:fmt(p.ug),'6-yr grad rate':pc(p.g6),Website:p.web||''}))));
+render();
+}
+</script>
+</body></html>
