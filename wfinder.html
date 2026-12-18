@@ -254,7 +254,7 @@ function render(){
  const f={opp:(a,b)=>ret(a)-ret(b)||b.score-a.score,ncaa:(a,b)=>b.score-a.score||b.apps-a.apps,acc:(a,b)=>(a.accept??101)-(b.accept??101),accl:(a,b)=>(b.accept??-1)-(a.accept??-1),size:(a,b)=>(a.n||999)-(b.n||999),name:(a,b)=>a.name.localeCompare(b.name)}[st.sort];
  L.sort(f);
  grid.innerHTML=L.length?L.map(card).join(''):'<p class="empty">No programs match these filters. Check the spelling or turn on more conferences.</p>';
- $('cnt').textContent=(L.length===D.length&&!q?`${D.length} programs`:`${L.length} of ${D.length} programs`)+(pos!=='any'&&st.sort==='opp'?` · thinnest at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
+ $('cnt').textContent=(L.length===D.length&&!q?`${D.length} programs`:`${L.length} of ${D.length} programs`)+(pos!=='any'&&st.sort==='opp'?` · most openings at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
  save();}
 const help=$('help');let helpFrom=null;
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(!b)return;helpFrom=b;help.showModal()});

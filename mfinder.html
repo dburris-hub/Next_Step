@@ -250,7 +250,7 @@ function render(){
  const f={opp:(a,b)=>ret(a)-ret(b)||b.score-a.score,ncaa:(a,b)=>b.score-a.score||b.apps-a.apps,acc:(a,b)=>a.accept-b.accept,accl:(a,b)=>b.accept-a.accept,size:(a,b)=>(a.n||999)-(b.n||999),name:(a,b)=>a.name.localeCompare(b.name)}[st.sort];
  L.sort(f);
  grid.innerHTML=L.length?L.map(card).join(''):(nq?`<p class="empty">No school name matches “${esc(q)}”. Try part of the name, such as “Mary” or “Carolina”.</p>`:'<p class="empty">No programs match these filters. Try adding a conference or tap All.</p>');
- $('cnt').textContent=(L.length===D.length&&!nq?`${D.length} programs`:`${L.length} of ${D.length} programs`)+(nq?' matching your search, in every conference':'')+(pos!=='any'&&st.sort==='opp'?` · thinnest at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
+ $('cnt').textContent=(L.length===D.length&&!nq?`${D.length} programs`:`${L.length} of ${D.length} programs`)+(nq?' matching your search, in every conference':'')+(pos!=='any'&&st.sort==='opp'?` · most openings at ${POS.find(x=>x[0]===pos)[1].toLowerCase()} for 2027 first`:'');
  save();}
 segPos.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pos=b.dataset.k;controls();render()});
 segConf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(c==='*')st.conf=new Set(CONFS);else if(st.conf.size===CONFS.length)st.conf=new Set([c]);else{st.conf.has(c)?st.conf.delete(c):st.conf.add(c);if(!st.conf.size)st.conf=new Set(CONFS)}controls();render()});
